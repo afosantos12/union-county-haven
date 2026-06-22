@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
@@ -19,7 +20,37 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
+function encode(data: Record<string, string>) {
+  return new URLSearchParams(data).toString();
+}
+
 function ContactPage() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(false);
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encode({ "form-name": "contact", name, phone, email, message }),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    }
+  }
+
   return (
     <SiteLayout>
       <PageHero
@@ -60,32 +91,82 @@ function ContactPage() {
           </FadeUp>
 
           <FadeUp direction="right" delay={100} className="lg:col-span-3">
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="rounded-sm border border-border bg-card p-8 lg:p-10 shadow-card-soft"
-            >
-              <div className="grid gap-5 md:grid-cols-2">
-                <label className="block text-sm">
-                  <span className="eyebrow !text-[0.65rem]">Full Name</span>
-                  <input className="mt-2 w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:border-gold focus:outline-none transition-colors" />
-                </label>
-                <label className="block text-sm">
-                  <span className="eyebrow !text-[0.65rem]">Phone</span>
-                  <input type="tel" className="mt-2 w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:border-gold focus:outline-none transition-colors" />
-                </label>
+            {submitted ? (
+              <div className="rounded-sm border border-gold/30 bg-gold/5 p-10 text-center shadow-card-soft">
+                <div className="mx-auto mb-4 h-px w-12 bg-gold" />
+                <p className="font-serif text-2xl text-navy">Thank you!</p>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/70">
+                  We received your message and will be in touch shortly — usually within the same day.
+                </p>
+                <div className="mx-auto mt-4 h-px w-12 bg-gold" />
               </div>
-              <label className="mt-5 block text-sm">
-                <span className="eyebrow !text-[0.65rem]">Email</span>
-                <input type="email" className="mt-2 w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:border-gold focus:outline-none transition-colors" />
-              </label>
-              <label className="mt-5 block text-sm">
-                <span className="eyebrow !text-[0.65rem]">How can we help?</span>
-                <textarea rows={5} className="mt-2 w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:border-gold focus:outline-none transition-colors" />
-              </label>
-              <button className="mt-7 w-full rounded-sm bg-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-navy-foreground transition-colors hover:bg-gold hover:text-gold-foreground">
-                Send Message
-              </button>
-            </form>
+            ) : (
+              <form
+                name="contact"
+                data-netlify="true"
+                onSubmit={handleSubmit}
+                className="rounded-sm border border-border bg-card p-8 lg:p-10 shadow-card-soft"
+              >
+                <input type="hidden" name="form-name" value="contact" />
+
+                <div className="grid gap-5 md:grid-cols-2">
+                  <label className="block text-sm">
+                    <span className="eyebrow !text-[0.65rem]">Full Name *</span>
+                    <input
+                      name="name"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="mt-2 w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:border-gold focus:outline-none transition-colors"
+                    />
+                  </label>
+                  <label className="block text-sm">
+                    <span className="eyebrow !text-[0.65rem]">Phone</span>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="mt-2 w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:border-gold focus:outline-none transition-colors"
+                    />
+                  </label>
+                </div>
+                <label className="mt-5 block text-sm">
+                  <span className="eyebrow !text-[0.65rem]">Email *</span>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="mt-2 w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:border-gold focus:outline-none transition-colors"
+                  />
+                </label>
+                <label className="mt-5 block text-sm">
+                  <span className="eyebrow !text-[0.65rem]">How can we help?</span>
+                  <textarea
+                    name="message"
+                    rows={5}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="mt-2 w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:border-gold focus:outline-none transition-colors"
+                  />
+                </label>
+
+                {error && (
+                  <p className="mt-4 text-sm text-destructive">
+                    Something went wrong. Please try again or call us directly.
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="mt-7 w-full rounded-sm bg-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-navy-foreground transition-colors hover:bg-gold hover:text-gold-foreground"
+                >
+                  Send Message
+                </button>
+              </form>
+            )}
           </FadeUp>
 
         </div>

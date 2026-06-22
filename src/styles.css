@@ -233,3 +233,144 @@
     to { width: 5rem; }
   }
 }
+
+/* ── IDX Broker Showcase Widget Overrides ────────────────────────────────── */
+.idx-widget-wrapper {
+  /* Reset IDX's default font so it inherits the site's Inter/Playfair stack */
+}
+
+.idx-widget-wrapper * {
+  font-family: var(--font-sans) !important;
+  box-sizing: border-box !important;
+}
+
+/* Kill the stock table/border grid layout */
+.idx-widget-wrapper table,
+.idx-widget-wrapper td,
+.idx-widget-wrapper tr {
+  border: none !important;
+  background: transparent !important;
+}
+
+/* The outer results table — make it a proper CSS grid */
+.idx-widget-wrapper table {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 1.5rem !important;
+  width: 100% !important;
+  border-collapse: unset !important;
+}
+
+.idx-widget-wrapper tbody,
+.idx-widget-wrapper tr {
+  display: contents !important;
+}
+
+/* Each listing cell — styled as a luxury card */
+.idx-widget-wrapper td,
+.idx-widget-wrapper .IDX-showcaseColumn {
+  display: block !important;
+  border-radius: 0.25rem !important;
+  overflow: hidden !important;
+  background: white !important;
+  box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--navy) 15%, transparent) !important;
+  border: 1px solid var(--border) !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  padding: 0 !important;
+}
+
+.idx-widget-wrapper td:hover,
+.idx-widget-wrapper .IDX-showcaseColumn:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 30px 60px -20px color-mix(in oklab, var(--navy) 25%, transparent) !important;
+}
+
+/* Photos — consistent aspect ratio */
+.idx-widget-wrapper img {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 0 !important;
+}
+
+/* Info block below the photo */
+.idx-widget-wrapper .IDX-showcaseColumnInner,
+.idx-widget-wrapper .IDX-showcaseInfo,
+.idx-widget-wrapper p,
+.idx-widget-wrapper center {
+  padding: 1rem 1.25rem !important;
+  text-align: left !important;
+  background: white !important;
+}
+
+/* Address */
+.idx-widget-wrapper .IDX-showcaseAddress,
+.idx-widget-wrapper b {
+  font-family: var(--font-serif) !important;
+  font-size: 1rem !important;
+  color: var(--navy) !important;
+  font-weight: 500 !important;
+  display: block !important;
+}
+
+/* City / State */
+.idx-widget-wrapper .IDX-showcaseCity {
+  font-size: 0.72rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  color: color-mix(in oklab, var(--navy) 45%, transparent) !important;
+  margin-top: 0.2rem !important;
+  display: block !important;
+}
+
+/* Price */
+.idx-widget-wrapper .IDX-showcasePrice {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: var(--gold) !important;
+  margin-top: 0.5rem !important;
+  display: block !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Gold bottom accent line on hover */
+.idx-widget-wrapper td::after,
+.idx-widget-wrapper .IDX-showcaseColumn::after {
+  content: "" !important;
+  display: block !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent) !important;
+  opacity: 0 !important;
+  transition: opacity 0.4s ease !important;
+}
+
+.idx-widget-wrapper td:hover::after,
+.idx-widget-wrapper .IDX-showcaseColumn:hover::after {
+  opacity: 1 !important;
+}
+
+/* "View All Results" link */
+.idx-widget-wrapper a[href*="listing"],
+.idx-widget-wrapper #IDX-showingsLinks a,
+.idx-widget-wrapper .IDX-showingsLinks a {
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.18em !important;
+  color: var(--navy) !important;
+  text-decoration: none !important;
+}
+
+/* Responsive: 2-col on tablet, 1-col on mobile */
+@media (max-width: 900px) {
+  .idx-widget-wrapper table {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .idx-widget-wrapper table {
+    grid-template-columns: 1fr !important;
+  }
+}

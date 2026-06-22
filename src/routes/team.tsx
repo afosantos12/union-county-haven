@@ -8,6 +8,9 @@ import michellePhoto from "@/assets/team-michelle-new.png";
 import afonsoPhoto from "@/assets/team-afonso-new.jpg";
 import dessirePhoto from "@/assets/team-dessire-new.jpg";
 import joePhoto from "@/assets/team-joe.png";
+import susyPhoto from "@/assets/team-susy.jpg";
+import reginaPhoto from "@/assets/team-regina.jpg";
+import ivyPhoto from "@/assets/team-ivy.jpg";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
@@ -36,9 +39,11 @@ type TeamMember = {
   title: string;
   image: string;
   bio: string[];
+  imagePosition?: string;
 };
 
 const team: TeamMember[] = [
+  // Row 1 — longest bios paired together
   {
     name: "Joseph Ricci",
     title: "Licensed Broker Associate",
@@ -51,6 +56,27 @@ const team: TeamMember[] = [
     ],
   },
   {
+    name: "Susy Vieira",
+    title: "REALTOR®",
+    image: susyPhoto,
+    bio: [
+      "As a former Human Resources professional with a strong foundation in the finance industry, Susy brings a unique blend of expertise to her role as a realtor. Her journey into real estate was fueled by her passion for helping people achieve their goals, whether it's finding the perfect home or making a smart investment. Throughout her corporate career, she developed a keen ability to build strong relationships and foster trust — essential qualities in the real estate industry. She prides herself on her ability to listen deeply and advocate fiercely for her clients, ensuring they feel supported throughout the buying or selling process.",
+      "Susy holds an MBA in Leadership and Finance, complemented by a Bachelor's Degree in Economics and Studio Art. This diverse educational background equips her with both the analytical skills necessary to navigate the complexities of the real estate market and the creative insight to visualize potential in every property.",
+      "Real estate is more than just transactions; it's about people and building lasting relationships, possibilities, and making informed decisions. Whether you're a first-time homebuyer, an experienced investor, or looking to sell your property, Susy is here to provide guidance, expertise, and a personal touch.",
+    ],
+  },
+  // Row 2
+  {
+    name: "Regina Burchala",
+    title: "REALTOR® | Certified Residential Appraiser",
+    image: reginaPhoto,
+    bio: [
+      "Regina grew up in New Jersey and attended Kean University, where she received a BS in Psychology and a BA in Business Management. She worked for Verizon for 20 years in the Advertising Department and Customer Support before venturing into real estate. She has been in real estate for 22 years and has been a Certified Residential Appraiser for 21 years.",
+      "Regina has a tenacious work ethic and possesses both the emotional intelligence and the professional poise that is critical to success in this field. She is in constant communication with her clients throughout the process and continually goes above and beyond the realtor call of duty. She is empathic to clients as they navigate the current real estate climate and fully embraces the rising prevalence of technology in the industry, recognizing how it helps clients assess the market in real time.",
+      "Her tech-savviness, attentiveness to client needs, extensive market knowledge, and passion for marketing give her an edge and guarantee optimal results. She has developed a flourishing career and a remarkable reputation among her clients and fellow Realtors.",
+    ],
+  },
+  {
     name: "Dessire Vega",
     title: "REALTOR®",
     image: dessirePhoto,
@@ -60,41 +86,75 @@ const team: TeamMember[] = [
       "Professional, dedicated, and trusted. Hablo Español.",
     ],
   },
+  // Row 3
+  {
+    name: "Ivelisse Gonzalez",
+    title: "REALTOR®",
+    image: ivyPhoto,
+    bio: [
+      "I don't sell houses. I help people find the place where their next chapter begins.",
+      "For 23 years, I've guided New Jersey families through life's biggest transitions: first homes, dream homes, growing families, fresh starts, and everything in between. As a Christian, a mom of three, and a bilingual Realtor fluent in English and Spanish, I believe every move deserves more than a transaction. It deserves a trusted guide.",
+      "When I'm not helping clients navigate the market, you'll find me surrounded by plants, spending time with my family, or being outnumbered by my beloved Goldendoodles.",
+      "Real estate is what I do. Relationships are what I build. Welcome — I'm glad you're here.",
+    ],
+  },
   {
     name: "Afonso Santos",
+    imagePosition: "object-[center_30%]",
     title: "REALTOR®",
     image: afonsoPhoto,
     bio: [
-      "Afonso Santos is a REALTOR® with Michelle David Realty Group, committed to helping buyers, sellers, renters, and investors achieve their real estate goals. Growing up in a family involved in real estate investing, he developed a passion for the industry and enjoys helping clients navigate every step of the real estate process.",
-      "As a New Jersey native who is fluent in both English and Portuguese, Afonso prides himself on providing personalized service, honest communication, and a smooth real estate experience for every client.",
+      "Afonso Santos is a REALTOR® with Michelle David Realty Group, committed to helping buyers, sellers, renters, and investors achieve their real estate goals. Growing up in a family involved in real estate investing, he developed a passion for the industry from an early age and brings a strong analytical foundation to every transaction — including a B.S. in Quantitative Finance and an M.S. in Financial Engineering from Stevens Institute of Technology.",
+      "As a New Jersey native fluent in both English and Portuguese, Afonso prides himself on providing personalized service, honest communication, and a smooth real estate experience for every client.",
     ],
   },
 ];
 
-function TeamMemberCard({ member, revealDelay = 0 }: { member: TeamMember; revealDelay?: number }) {
+function TeamMemberFlipCard({ member, revealDelay = 0 }: { member: TeamMember; revealDelay?: number }) {
   return (
-    // overflow-hidden only on the image wrapper, not the article — prevents bio from being clipped
-    <article className="group flex flex-col rounded-sm border border-border bg-card shadow-card-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-luxury">
-      <div className="relative overflow-hidden rounded-t-sm bg-muted">
-        <ImageReveal
-          src={member.image}
-          alt={`${member.name}, ${member.title} at Michelle David Realty Group`}
-          className="w-full h-auto block"
-          delay={revealDelay}
-        />
-        <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      </div>
-      <div className="flex flex-1 flex-col p-7">
-        <h3 className="font-serif text-2xl text-navy">{member.name}</h3>
-        <p className="eyebrow mt-2">{member.title}</p>
-        <div className="hairline my-5 w-12" />
-        <div className="space-y-3 text-sm leading-relaxed text-foreground/75">
-          {member.bio.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+    <div className="group h-[620px] cursor-pointer" style={{ perspective: "1200px" }}>
+      <div
+        className="relative h-full w-full transition-transform duration-700 ease-in-out group-hover:[transform:rotateY(180deg)]"
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        {/* Front face */}
+        <div
+          className="absolute inset-0 overflow-hidden rounded-sm border border-border shadow-card-soft"
+          style={{ backfaceVisibility: "hidden" }}
+        >
+          <ImageReveal
+            src={member.image}
+            alt={`${member.name}, ${member.title} at Michelle David Realty Group`}
+            className={`h-full w-full object-cover ${member.imagePosition ?? "object-top"}`}
+            wrapperClassName="h-full"
+            delay={revealDelay}
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent px-6 pb-6 pt-40">
+            <h3 className="font-serif text-2xl text-white">{member.name}</h3>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold">{member.title}</p>
+            <p className="mt-3 text-[10px] uppercase tracking-widest text-white/40">Hover to read bio</p>
+          </div>
+          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        </div>
+
+        {/* Back face */}
+        <div
+          className="absolute inset-0 rounded-sm border border-gold/30 bg-navy shadow-luxury"
+          style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+        >
+          <div className="flex h-full flex-col px-7 py-7">
+            <h3 className="font-serif text-2xl text-white">{member.name}</h3>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold">{member.title}</p>
+            <div className="my-4 h-px w-12 bg-gold/40" />
+            <div className="flex-1 space-y-3 overflow-y-auto pr-1 text-sm leading-relaxed text-white/80">
+              {member.bio.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
-    </article>
+    </div>
   );
 }
 
@@ -181,11 +241,12 @@ function TeamPage() {
           </FadeUp>
 
           <div className="mt-14 grid gap-8 md:grid-cols-2 lg:gap-10">
-            <FadeUp delay={0}><TeamMemberCard member={team[0]} revealDelay={0} /></FadeUp>
-            <FadeUp delay={200}><TeamMemberCard member={team[1]} revealDelay={200} /></FadeUp>
-            <FadeUp delay={100} className="md:col-span-2 md:mx-auto md:w-1/2">
-              <TeamMemberCard member={team[2]} revealDelay={100} />
-            </FadeUp>
+            <FadeUp delay={0}><TeamMemberFlipCard member={team[0]} revealDelay={0} /></FadeUp>
+            <FadeUp delay={200}><TeamMemberFlipCard member={team[1]} revealDelay={200} /></FadeUp>
+            <FadeUp delay={100}><TeamMemberFlipCard member={team[2]} revealDelay={100} /></FadeUp>
+            <FadeUp delay={300}><TeamMemberFlipCard member={team[3]} revealDelay={300} /></FadeUp>
+            <FadeUp delay={100}><TeamMemberFlipCard member={team[4]} revealDelay={100} /></FadeUp>
+            <FadeUp delay={300}><TeamMemberFlipCard member={team[5]} revealDelay={300} /></FadeUp>
           </div>
         </div>
       </section>

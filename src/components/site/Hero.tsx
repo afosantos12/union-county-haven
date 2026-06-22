@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search, MapPin } from "lucide-react";
 import heroHome from "@/assets/hero-home.jpg";
+import logoMdrg from "@/assets/logo-mdrg.png";
 
 export function Hero() {
   const [query, setQuery] = useState("");
@@ -28,20 +29,29 @@ export function Hero() {
       </div>
 
       <div className="mx-auto w-full max-w-6xl px-6 pt-32 pb-20 text-center text-white lg:px-10">
-        <p className="eyebrow reveal" style={{ color: "var(--gold)" }}>
+        <div className="reveal flex justify-center">
+          <img
+            src={logoMdrg}
+            alt="Michelle David Realty Group"
+            className="w-56 sm:w-64 lg:w-72"
+            style={{ mixBlendMode: "screen" }}
+          />
+        </div>
+
+        <p className="eyebrow reveal reveal-delay-1 mt-6" style={{ color: "var(--gold)" }}>
           Union County · New Jersey
         </p>
 
-        <h1 className="reveal reveal-delay-1 mt-6 font-serif text-5xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl">
+        <h1 className="reveal reveal-delay-1-5 mt-6 font-serif text-5xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl">
           Find Your Place
           <span className="block italic text-gold">in New Jersey</span>
         </h1>
 
-        <p className="reveal reveal-delay-1-5 mx-auto mt-3 text-sm font-medium uppercase tracking-widest text-gold/90">
+        <p className="reveal reveal-delay-2 mx-auto mt-3 text-sm font-medium uppercase tracking-widest text-gold/90">
           Rooted in Union County. Serving clients across New Jersey.
         </p>
 
-        <p className="reveal reveal-delay-2 mx-auto mt-6 max-w-xl text-base text-white/85 sm:text-lg">
+        <p className="reveal reveal-delay-3 mx-auto mt-6 max-w-xl text-base text-white/85 sm:text-lg">
           Boutique real estate guidance for the discerning buyer and seller — from Westfield
           to Summit, Cranford to Kenilworth.
         </p>

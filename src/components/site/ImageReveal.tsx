@@ -4,6 +4,7 @@ type ImageRevealProps = {
   src: string;
   alt: string;
   className?: string;
+  wrapperClassName?: string;
   delay?: number;
   curtain?: string; // CSS color for the reveal curtain
 };
@@ -17,6 +18,7 @@ export function ImageReveal({
   src,
   alt,
   className = "",
+  wrapperClassName = "",
   delay = 0,
   curtain = "var(--navy)",
 }: ImageRevealProps) {
@@ -44,7 +46,7 @@ export function ImageReveal({
   }, []);
 
   return (
-    <div ref={ref} className="relative overflow-hidden" style={{ willChange: "transform" }}>
+    <div ref={ref} className={`relative overflow-hidden ${wrapperClassName}`} style={{ willChange: "transform" }}>
       <img
         src={src}
         alt={alt}

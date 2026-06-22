@@ -101,6 +101,13 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        {/* Hidden forms for Netlify's build-time form detection */}
+        <form name="contact" data-netlify="true" hidden>
+          <input name="name" /><input name="phone" /><input name="email" /><input name="message" />
+        </form>
+        <form name="listing-inquiry" data-netlify="true" hidden>
+          <input name="name" /><input name="phone" /><input name="email" /><input name="property" /><input name="message" />
+        </form>
         {children}
         <Scripts />
       </body>

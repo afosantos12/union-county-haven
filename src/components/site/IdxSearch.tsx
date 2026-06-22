@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ListingModal, type ListingData } from "@/components/site/ListingModal";
+import { useIdxClickInterceptor } from "@/components/site/useIdxClickInterceptor";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IDX Broker Search / Map Widget — Listings Page
@@ -15,13 +17,14 @@ import { useEffect, useRef } from "react";
 // ─────────────────────────────────────────────────────────────────────────────
 const IDX_SEARCH_EMBED_CODE = `<script charset="UTF-8" type="text/javascript" id="idxwidgetsrc-56522" src="//michelledavidrealtygroup.idxbroker.com/idx/widgets/56522"></script>`;
 
-function IdxWidget({ code }: { code: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+// Persistent node — created once, moved in/out of the DOM on navigation
+// so the map script never loads twice.
+let idxSearchNode: HTMLDivElement | null = null;
 
-  useEffect(() => {
-    const container = ref.current;
-    if (!container) return;
-    container.innerHTML = "";
+function getIdxSearchNode(code: string): HTMLDivElement {
+  if (!idxSearchNode) {
+    idxSearchNode = document.createElement("div");
+    idxSearchNode.className = "w-full min-h-[700px]";
 
     const template = document.createElement("template");
     template.innerHTML = code;
@@ -32,16 +35,39 @@ function IdxWidget({ code }: { code: string }) {
         const script = document.createElement("script");
         Array.from(orig.attributes).forEach((a) => script.setAttribute(a.name, a.value));
         if (!orig.src) script.textContent = orig.textContent;
-        container.appendChild(script);
+        idxSearchNode!.appendChild(script);
       } else {
-        container.appendChild(node.cloneNode(true));
+        idxSearchNode!.appendChild(node.cloneNode(true));
       }
     });
+  }
+  return idxSearchNode;
+}
 
-    return () => { container.innerHTML = ""; };
+function IdxWidget({ code }: { code: string }) {
+  const mountRef = useRef<HTMLDivElement>(null);
+  const [activeListing, setActiveListing] = useState<ListingData | null>(null);
+
+  useIdxClickInterceptor(mountRef, setActiveListing);
+
+  useEffect(() => {
+    const mount = mountRef.current;
+    if (!mount) return;
+
+    const node = getIdxSearchNode(code);
+    mount.appendChild(node);
+
+    return () => {
+      if (node.parentNode === mount) mount.removeChild(node);
+    };
   }, [code]);
 
-  return <div ref={ref} className="w-full min-h-[700px]" />;
+  return (
+    <>
+      <div ref={mountRef} className="w-full min-h-[700px]" />
+      <ListingModal listing={activeListing} onClose={() => setActiveListing(null)} />
+    </>
+  );
 }
 
 export function IdxSearch() {

@@ -1,30 +1,56 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FadeUp } from "@/components/site/FadeUp";
+import { ListingModal, type ListingData } from "@/components/site/ListingModal";
+import { useIdxClickInterceptor } from "@/components/site/useIdxClickInterceptor";
 
 // IDX Broker Showcase Widget
 // - Whitelist the site domain in IDX Broker → Account Settings → Approved Domains
 // - Listings sync automatically from GSMLS, Jersey MLS, and Ocean/Monmouth MLS
-const IDX_EMBED = `<script charset="UTF-8" type="text/javascript" id="idxwidgetsrc-44006" src="//michelledavidrealtygroup.idxbroker.com/idx/customshowcasejs.php?widgetid=44006"></script>`;
+//
+// The widget container is kept alive at module level so it survives SPA navigation.
+// On each mount we move it into the component; on unmount we detach (not destroy) it.
+// This prevents the async IDX script from ever loading twice.
+let idxPersistentNode: HTMLDivElement | null = null;
 
-function IdxWidget() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const container = ref.current;
-    if (!container) return;
-    container.innerHTML = "";
+function getIdxNode(): HTMLDivElement {
+  if (!idxPersistentNode) {
+    idxPersistentNode = document.createElement("div");
+    idxPersistentNode.className = "w-full";
 
     const script = document.createElement("script");
     script.charset = "UTF-8";
     script.type = "text/javascript";
     script.id = "idxwidgetsrc-44006";
     script.src = "//michelledavidrealtygroup.idxbroker.com/idx/customshowcasejs.php?widgetid=44006";
-    container.appendChild(script);
+    idxPersistentNode.appendChild(script);
+  }
+  return idxPersistentNode;
+}
 
-    return () => { container.innerHTML = ""; };
+function IdxWidget() {
+  const mountRef = useRef<HTMLDivElement>(null);
+  const [activeListing, setActiveListing] = useState<ListingData | null>(null);
+
+  useIdxClickInterceptor(mountRef, setActiveListing);
+
+  useEffect(() => {
+    const mount = mountRef.current;
+    if (!mount) return;
+
+    const node = getIdxNode();
+    mount.appendChild(node);
+
+    return () => {
+      if (node.parentNode === mount) mount.removeChild(node);
+    };
   }, []);
 
-  return <div ref={ref} className="w-full" />;
+  return (
+    <>
+      <div ref={mountRef} className="w-full" />
+      <ListingModal listing={activeListing} onClose={() => setActiveListing(null)} />
+    </>
+  );
 }
 
 export function FeaturedListings() {
@@ -49,7 +75,7 @@ export function FeaturedListings() {
           </a>
         </FadeUp>
 
-        <div className="mt-14 w-full">
+        <div className="idx-widget-wrapper mt-14 w-full">
           <IdxWidget />
         </div>
 
