@@ -32,7 +32,7 @@ export function Footer() {
           </p>
           <div className="mt-8 flex gap-3">
             <a
-              href="https://www.instagram.com/michelledavidrealtygroup/"
+              href="https://www.instagram.com/michelle__david/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/15 text-white/80 transition-colors hover:border-gold hover:text-gold"
@@ -41,7 +41,7 @@ export function Footer() {
               <Instagram className="h-4 w-4" />
             </a>
             <a
-              href="https://www.facebook.com/michelledavidrealtygroup/"
+              href="https://www.facebook.com/michelledavidrealtygroup?mibextid=wwXIfr&rdid=ewJJeR7qVIB0RHHb&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18fZub68W6%2F%3Fmibextid%3DwwXIfr"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/15 text-white/80 transition-colors hover:border-gold hover:text-gold"
@@ -50,7 +50,7 @@ export function Footer() {
               <Facebook className="h-4 w-4" />
             </a>
             <a
-              href="https://www.linkedin.com/company/michelle-david-realty-group/"
+              href="https://www.linkedin.com/in/michelle-david-aa9110b/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/15 text-white/80 transition-colors hover:border-gold hover:text-gold"
@@ -106,6 +106,17 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Michelle David Realty Group. All rights reserved.</p>
           <p className="text-white/40">
             Equal Housing Opportunity · Licensed in the State of New Jersey
+          </p>
+          <p className="text-white/30">
+            Powered by{" "}
+            <a
+              href="https://webfrontai.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/40 transition-colors hover:text-gold"
+            >
+              WebFront AI
+            </a>
           </p>
         </div>
       </div>
