@@ -11,6 +11,7 @@ import joePhoto from "@/assets/team-joe.png";
 import susyPhoto from "@/assets/team-susy.jpg";
 import reginaPhoto from "@/assets/team-regina.jpg";
 import ivyPhoto from "@/assets/team-ivy.jpg";
+import sydneyPhoto from "@/assets/team-sydney.jpg";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
@@ -99,6 +100,17 @@ const team: TeamMember[] = [
     ],
   },
   {
+    name: "Sydney David",
+    title: "REALTOR®",
+    image: sydneyPhoto,
+    bio: [
+      "As a licensed real estate salesperson in New Jersey and Pennsylvania, I combine my passion for real estate with more than five years of property management experience. Throughout my career, I've managed large residential communities, building strong relationships while developing expertise in customer service, negotiations, and helping people navigate important housing decisions.",
+      "Whether you're buying, selling, or investing, I'm committed to providing honest communication, personalized guidance, and a seamless experience from start to finish.",
+      "When I'm not working, you can usually find me on the golf course or spending time with my dogs.",
+    ],
+  },
+  // Row 4 — solo
+  {
     name: "Afonso Santos",
     imagePosition: "object-[center_30%]",
     title: "REALTOR®",
@@ -115,32 +127,47 @@ function TeamMemberFlipCard({ member, revealDelay = 0 }: { member: TeamMember; r
     <div className="group h-[620px] cursor-pointer" style={{ perspective: "1200px" }}>
       <div
         className="relative h-full w-full transition-transform duration-700 ease-in-out group-hover:[transform:rotateY(180deg)]"
-        style={{ transformStyle: "preserve-3d" }}
+        style={{
+          transformStyle: "preserve-3d",
+          WebkitTransformStyle: "preserve-3d",
+          willChange: "transform",
+        }}
       >
-        {/* Front face */}
+        {/* Front face — no overflow-hidden here; it breaks backface-visibility in Chrome/Safari */}
         <div
-          className="absolute inset-0 overflow-hidden rounded-sm border border-border shadow-card-soft"
-          style={{ backfaceVisibility: "hidden" }}
+          className="absolute inset-0 rounded-sm border border-border shadow-card-soft"
+          style={{
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+            transform: "rotateY(0deg)",
+          }}
         >
-          <ImageReveal
-            src={member.image}
-            alt={`${member.name}, ${member.title} at Michelle David Realty Group`}
-            className={`h-full w-full object-cover ${member.imagePosition ?? "object-top"}`}
-            wrapperClassName="h-full"
-            delay={revealDelay}
-          />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent px-6 pb-6 pt-40">
-            <h3 className="font-serif text-2xl text-white">{member.name}</h3>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold">{member.title}</p>
-            <p className="mt-3 text-[10px] uppercase tracking-widest text-white/40">Hover to read bio</p>
+          {/* Inner wrapper carries overflow-hidden so it doesn't interfere with 3D */}
+          <div className="absolute inset-0 overflow-hidden rounded-sm">
+            <ImageReveal
+              src={member.image}
+              alt={`${member.name}, ${member.title} at Michelle David Realty Group`}
+              className={`h-full w-full object-cover ${member.imagePosition ?? "object-top"}`}
+              wrapperClassName="h-full"
+              delay={revealDelay}
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent px-6 pb-6 pt-40">
+              <h3 className="font-serif text-2xl text-white">{member.name}</h3>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold">{member.title}</p>
+              <p className="mt-3 text-[10px] uppercase tracking-widest text-white/40">Hover to read bio</p>
+            </div>
+            <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
           </div>
-          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         </div>
 
         {/* Back face */}
         <div
           className="absolute inset-0 rounded-sm border border-gold/30 bg-navy shadow-luxury"
-          style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+          style={{
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+            transform: "rotateY(180deg)",
+          }}
         >
           <div className="flex h-full flex-col px-7 py-7">
             <h3 className="font-serif text-2xl text-white">{member.name}</h3>
@@ -247,6 +274,9 @@ function TeamPage() {
             <FadeUp delay={300}><TeamMemberFlipCard member={team[3]} revealDelay={300} /></FadeUp>
             <FadeUp delay={100}><TeamMemberFlipCard member={team[4]} revealDelay={100} /></FadeUp>
             <FadeUp delay={300}><TeamMemberFlipCard member={team[5]} revealDelay={300} /></FadeUp>
+            <FadeUp delay={150} className="md:col-span-2 md:mx-auto md:w-[calc(50%-1.25rem)]">
+              <TeamMemberFlipCard member={team[6]} revealDelay={150} />
+            </FadeUp>
           </div>
         </div>
       </section>

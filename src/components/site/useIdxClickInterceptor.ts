@@ -1,6 +1,16 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { ListingData } from "./ListingModal";
 
+function stripLeadingCommas(root: HTMLElement) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node: Text | null;
+  while ((node = walker.nextNode() as Text | null)) {
+    if (node.textContent?.match(/^,\s+/)) {
+      node.textContent = node.textContent.replace(/^,\s+/, "");
+    }
+  }
+}
+
 function extractPhotos(root: Element): string[] {
   const imgs = Array.from(root.querySelectorAll<HTMLImageElement>("img"));
   return imgs
@@ -16,7 +26,8 @@ export function useIdxClickInterceptor(
 
   const attachInterceptors = useCallback(
     (root: HTMLElement) => {
-      // Find all links pointing to IDX detail pages
+      stripLeadingCommas(root);
+
       const links = root.querySelectorAll<HTMLAnchorElement>('a[href*="/idx/details/"]');
 
       links.forEach((link) => {
