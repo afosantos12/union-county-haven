@@ -93,7 +93,7 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-3">
               <Mail className="h-4 w-4 text-gold" />
-              <a href="mailto:michelle@michelledavidgroup.com" className="hover:text-gold">
+              <a href="mailto:michelle@michelledavidgroup.com" className="break-all hover:text-gold">
                 michelle@michelledavidgroup.com
               </a>
             </li>

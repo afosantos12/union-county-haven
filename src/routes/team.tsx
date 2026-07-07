@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
@@ -123,14 +124,36 @@ const team: TeamMember[] = [
 ];
 
 function TeamMemberFlipCard({ member, revealDelay = 0 }: { member: TeamMember; revealDelay?: number }) {
+  const [flipped, setFlipped] = useState(false);
+
+  function handlePointerEnter(e: React.PointerEvent) {
+    if (e.pointerType === "mouse") setFlipped(true);
+  }
+  function handlePointerLeave(e: React.PointerEvent) {
+    if (e.pointerType === "mouse") setFlipped(false);
+  }
+  function handleClick() {
+    // Touch devices don't support hover — toggle on tap instead
+    if (window.matchMedia("(hover: none)").matches) {
+      setFlipped((v) => !v);
+    }
+  }
+
   return (
-    <div className="group h-[620px] cursor-pointer" style={{ perspective: "1200px" }}>
+    <div
+      className="h-[480px] cursor-pointer select-none sm:h-[560px] lg:h-[620px]"
+      style={{ perspective: "1200px" }}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      onClick={handleClick}
+    >
       <div
-        className="relative h-full w-full transition-transform duration-700 ease-in-out group-hover:[transform:rotateY(180deg)]"
+        className="relative h-full w-full transition-transform duration-700 ease-in-out"
         style={{
           transformStyle: "preserve-3d",
           WebkitTransformStyle: "preserve-3d",
           willChange: "transform",
+          transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
         }}
       >
         {/* Front face — no overflow-hidden here; it breaks backface-visibility in Chrome/Safari */}
@@ -154,9 +177,16 @@ function TeamMemberFlipCard({ member, revealDelay = 0 }: { member: TeamMember; r
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent px-6 pb-6 pt-40">
               <h3 className="font-serif text-2xl text-white">{member.name}</h3>
               <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold">{member.title}</p>
-              <p className="mt-3 text-[10px] uppercase tracking-widest text-white/40">Hover to read bio</p>
+              <p className="mt-3 text-[10px] uppercase tracking-widest text-white/40">
+                <span className="md:hidden">Tap</span>
+                <span className="hidden md:inline">Hover</span>
+                {" "}to read bio
+              </p>
             </div>
-            <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div
+              className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent transition-opacity duration-500"
+              style={{ opacity: flipped ? 1 : 0 }}
+            />
           </div>
         </div>
 
@@ -178,6 +208,10 @@ function TeamMemberFlipCard({ member, revealDelay = 0 }: { member: TeamMember; r
                 <p key={i}>{p}</p>
               ))}
             </div>
+            {/* Tap anywhere to flip back (mobile hint) */}
+            <p className="mt-4 text-[10px] uppercase tracking-widest text-white/30 md:hidden">
+              Tap to go back
+            </p>
           </div>
         </div>
       </div>

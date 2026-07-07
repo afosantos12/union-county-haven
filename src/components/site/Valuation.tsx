@@ -37,7 +37,7 @@ export function Valuation() {
                 placeholder="Property address"
                 className="w-full rounded-sm border-0 bg-white/10 px-4 py-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-1 focus:ring-gold"
               />
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <input
                   type="text"
                   placeholder="Your name"
