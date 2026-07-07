@@ -110,6 +110,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <form name="listing-inquiry" data-netlify="true" hidden>
           <input name="name" /><input name="phone" /><input name="email" /><input name="property" /><input name="message" />
         </form>
+        <form name="valuation" data-netlify="true" hidden>
+          <input name="address" /><input name="name" /><input name="phone" /><input name="email" />
+        </form>
         {children}
         <Scripts />
       </body>
