@@ -77,7 +77,7 @@ export function ListingModal({ listing, onClose }: Props) {
     setSubmitError(false);
     const property = [listing!.address, listing!.city].filter(Boolean).join(", ");
     try {
-      const res = await fetch("/", {
+      const res = await fetch("/netlify-forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: encode({
