@@ -13,7 +13,7 @@ export const Route = createFileRoute("/buy")({
       { name: "description", content: "Search luxury and family homes for sale in Westfield, Summit, Cranford, Kenilworth and across Union County, NJ with a boutique team that knows every block." },
       { property: "og:title", content: "Buy a Home in Union County, NJ" },
       { property: "og:description", content: "Curated listings and white-glove buyer representation across Union County." },
-      { property: "og:image", content: heroBuy },
+      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "/buy" }],
   }),

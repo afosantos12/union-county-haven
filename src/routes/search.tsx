@@ -12,7 +12,7 @@ export const Route = createFileRoute("/search")({
       { name: "description", content: "Search every active listing across GSMLS, Jersey MLS, and Ocean/Monmouth MLS with Michelle David Realty Group." },
       { property: "og:title", content: "Search MLS Listings | Michelle David Realty Group" },
       { property: "og:description", content: "Browse homes for sale across all New Jersey MLS feeds." },
-      { property: "og:image", content: heroListings },
+      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "/search" }],
   }),

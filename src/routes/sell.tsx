@@ -13,7 +13,7 @@ export const Route = createFileRoute("/sell")({
       { name: "description", content: "List your Union County home with a boutique team known for editorial marketing, sharp pricing strategy, and multiple-offer outcomes." },
       { property: "og:title", content: "Sell Your Home in Union County, NJ" },
       { property: "og:description", content: "Editorial marketing, surgical pricing, and a sales experience worthy of your home." },
-      { property: "og:image", content: heroSell },
+      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "/sell" }],
   }),

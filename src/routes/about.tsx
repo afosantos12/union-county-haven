@@ -13,7 +13,7 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "A boutique Union County, NJ real estate firm built on local expertise, editorial-grade marketing, and a calm, white-glove client experience." },
       { property: "og:title", content: "About Michelle David Realty Group" },
       { property: "og:description", content: "Boutique real estate done right — in the towns we've called home for years." },
-      { property: "og:image", content: heroAbout },
+      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
   }),

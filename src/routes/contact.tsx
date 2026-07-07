@@ -13,7 +13,7 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Reach the Michelle David Realty Group team for buying, selling, or a private home valuation in Union County, NJ." },
       { property: "og:title", content: "Contact Michelle David Realty Group" },
       { property: "og:description", content: "Get in touch with our Union County, NJ real estate team." },
-      { property: "og:image", content: heroContact },
+      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
   }),

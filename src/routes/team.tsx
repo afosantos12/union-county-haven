@@ -29,7 +29,7 @@ export const Route = createFileRoute("/team")({
         content:
           "Broker/Owner Michelle David and her team of bilingual REALTORS® serving all of New Jersey.",
       },
-      { property: "og:image", content: heroTeam },
+      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "/team" }],
   }),

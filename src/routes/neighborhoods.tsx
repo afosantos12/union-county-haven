@@ -11,7 +11,7 @@ export const Route = createFileRoute("/neighborhoods")({
       { name: "description", content: "Westfield, Summit, Cranford, Kenilworth and beyond — explore Union County, NJ neighborhood guides, schools, and market trends." },
       { property: "og:title", content: "Union County NJ Neighborhood Guides" },
       { property: "og:description", content: "Hyper-local intelligence on every town we serve across Union County, NJ." },
-      { property: "og:image", content: heroNeighborhoods },
+      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "/neighborhoods" }],
   }),
