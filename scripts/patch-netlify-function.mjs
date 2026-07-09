@@ -1,6 +1,20 @@
-import { readFileSync, writeFileSync } from "fs";
+import { existsSync, readFileSync, writeFileSync } from "fs";
 
-const file = "dist/server/server.mjs";
+// Nitro's netlify preset writes the server bundle to dist/server/server.mjs
+// with some caches, but .netlify/functions-internal/server/server.mjs
+// with a clean build — check both.
+const candidates = [
+  "dist/server/server.mjs",
+  ".netlify/functions-internal/server/server.mjs",
+];
+
+const file = candidates.find((p) => existsSync(p));
+
+if (!file) {
+  console.error("patch-netlify-function: could not locate the Nitro server bundle to patch");
+  process.exit(1);
+}
+
 const content = readFileSync(file, "utf8");
 
 // Exclude /netlify-forms.html from the Nitro catch-all function so
