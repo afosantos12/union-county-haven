@@ -64,13 +64,13 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 xl:flex">
           <a
-            href="tel:+19082766299"
+            href="tel:+19082083775"
             className={`flex items-center gap-2 text-sm font-medium transition-colors hover:text-gold ${
               scrolled ? "text-foreground" : "text-white"
             }`}
           >
             <Phone className="h-4 w-4" />
-            (908) 276-6299
+            (908) 208-3775
           </a>
           <Link
             to="/sell"
@@ -109,8 +109,8 @@ export function Navbar() {
             >
               Free Home Valuation
             </Link>
-            <a href="tel:+19082766299" className="mt-2 flex items-center justify-center gap-2 py-2 text-sm text-foreground">
-              <Phone className="h-4 w-4" /> (908) 276-6299
+            <a href="tel:+19082083775" className="mt-2 flex items-center justify-center gap-2 py-2 text-sm text-foreground">
+              <Phone className="h-4 w-4" /> (908) 208-3775
             </a>
           </nav>
         </div>

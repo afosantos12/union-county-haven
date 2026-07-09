@@ -4,7 +4,30 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { FadeUp } from "@/components/site/FadeUp";
 import { ImageReveal } from "@/components/site/ImageReveal";
+import { JsonLd } from "@/components/site/JsonLd";
 import heroTeam from "@/assets/hero-team.jpg";
+
+const teamSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://michelledavidrealtygroup.com/team#michelle-david",
+  "name": "Michelle David",
+  "jobTitle": "Broker-Owner",
+  "worksFor": { "@id": "https://michelledavidrealtygroup.com/#organization" },
+  "url": "https://michelledavidrealtygroup.com/team",
+  "telephone": "+19082083775",
+  "email": "michelle@michelledavidgroup.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "632 Boulevard",
+    "addressLocality": "Kenilworth",
+    "addressRegion": "NJ",
+    "postalCode": "07033",
+    "addressCountry": "US",
+  },
+  "image": "https://michelledavidrealtygroup.com/og-image.png",
+  "knowsAbout": ["Real Estate", "Union County NJ", "Westfield NJ", "Summit NJ", "Cranford NJ", "Kenilworth NJ", "Home Buying", "Home Selling"],
+};
 import michellePhoto from "@/assets/team-michelle-new.png";
 import afonsoPhoto from "@/assets/team-afonso-new.jpg";
 import dessirePhoto from "@/assets/team-dessire-new.jpg";
@@ -17,21 +40,22 @@ import sydneyPhoto from "@/assets/team-sydney.jpg";
 export const Route = createFileRoute("/team")({
   head: () => ({
     meta: [
-      { title: "Our Team | Michelle David Realty Group" },
+      { title: "Meet Our Team | REALTORS® in Union County, NJ | Michelle David Realty Group" },
       {
         name: "description",
         content:
-          "Meet the REALTORS® behind Michelle David Realty Group — dedicated NJ real estate professionals serving buyers, sellers, renters, and investors.",
+          "Meet Michelle David (Broker-Owner) and our team of experienced REALTORS® serving buyers and sellers across Union County, NJ — Westfield, Summit, Cranford, Kenilworth, and beyond. Call (908) 208-3775.",
       },
-      { property: "og:title", content: "Meet Our Team — Michelle David Realty Group" },
+      { property: "og:title", content: "Meet Our Team | Michelle David Realty Group | Union County NJ" },
       {
         property: "og:description",
         content:
-          "Broker/Owner Michelle David and her team of bilingual REALTORS® serving all of New Jersey.",
+          "Broker-Owner Michelle David and her team of dedicated REALTORS® serving Union County, NJ — Westfield, Summit, Cranford, Kenilworth, and beyond.",
       },
+      { property: "og:url", content: "https://michelledavidrealtygroup.com/team" },
       { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "/team" }],
+    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/team" }],
   }),
   component: TeamPage,
 });
@@ -222,6 +246,7 @@ function TeamMemberFlipCard({ member, revealDelay = 0 }: { member: TeamMember; r
 function TeamPage() {
   return (
     <SiteLayout>
+      <JsonLd data={teamSchema} />
       <PageHero
         eyebrow="Our Team"
         title={
@@ -250,7 +275,6 @@ function TeamPage() {
                     delay={200}
                   />
                 </div>
-                <div className="absolute -bottom-4 -right-4 hidden h-24 w-24 border-2 border-gold sm:block float" />
               </div>
             </FadeUp>
 

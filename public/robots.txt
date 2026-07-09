@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://michelledavidrealtygroup.com/sitemap.xml

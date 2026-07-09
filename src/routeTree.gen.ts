@@ -12,11 +12,21 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as SellRouteImport } from './routes/sell'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SchoolDistrictsRouteImport } from './routes/school-districts'
+import { Route as NjPropertyTaxesRouteImport } from './routes/nj-property-taxes'
 import { Route as NeighborhoodsRouteImport } from './routes/neighborhoods'
+import { Route as MovingToUnionCountyRouteImport } from './routes/moving-to-union-county'
+import { Route as MarketReportsRouteImport } from './routes/market-reports'
+import { Route as FirstTimeBuyersRouteImport } from './routes/first-time-buyers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BuyRouteImport } from './routes/buy'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NeighborhoodsIndexRouteImport } from './routes/neighborhoods/index'
+import { Route as NeighborhoodsWestfieldNjRouteImport } from './routes/neighborhoods/westfield-nj'
+import { Route as NeighborhoodsSummitNjRouteImport } from './routes/neighborhoods/summit-nj'
+import { Route as NeighborhoodsKenilworthNjRouteImport } from './routes/neighborhoods/kenilworth-nj'
+import { Route as NeighborhoodsCranfordNjRouteImport } from './routes/neighborhoods/cranford-nj'
 
 const TeamRoute = TeamRouteImport.update({
   id: '/team',
@@ -33,9 +43,34 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SchoolDistrictsRoute = SchoolDistrictsRouteImport.update({
+  id: '/school-districts',
+  path: '/school-districts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NjPropertyTaxesRoute = NjPropertyTaxesRouteImport.update({
+  id: '/nj-property-taxes',
+  path: '/nj-property-taxes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NeighborhoodsRoute = NeighborhoodsRouteImport.update({
   id: '/neighborhoods',
   path: '/neighborhoods',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MovingToUnionCountyRoute = MovingToUnionCountyRouteImport.update({
+  id: '/moving-to-union-county',
+  path: '/moving-to-union-county',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketReportsRoute = MarketReportsRouteImport.update({
+  id: '/market-reports',
+  path: '/market-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FirstTimeBuyersRoute = FirstTimeBuyersRouteImport.update({
+  id: '/first-time-buyers',
+  path: '/first-time-buyers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -58,26 +93,72 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NeighborhoodsIndexRoute = NeighborhoodsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => NeighborhoodsRoute,
+} as any)
+const NeighborhoodsWestfieldNjRoute =
+  NeighborhoodsWestfieldNjRouteImport.update({
+    id: '/westfield-nj',
+    path: '/westfield-nj',
+    getParentRoute: () => NeighborhoodsRoute,
+  } as any)
+const NeighborhoodsSummitNjRoute = NeighborhoodsSummitNjRouteImport.update({
+  id: '/summit-nj',
+  path: '/summit-nj',
+  getParentRoute: () => NeighborhoodsRoute,
+} as any)
+const NeighborhoodsKenilworthNjRoute =
+  NeighborhoodsKenilworthNjRouteImport.update({
+    id: '/kenilworth-nj',
+    path: '/kenilworth-nj',
+    getParentRoute: () => NeighborhoodsRoute,
+  } as any)
+const NeighborhoodsCranfordNjRoute = NeighborhoodsCranfordNjRouteImport.update({
+  id: '/cranford-nj',
+  path: '/cranford-nj',
+  getParentRoute: () => NeighborhoodsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/buy': typeof BuyRoute
   '/contact': typeof ContactRoute
-  '/neighborhoods': typeof NeighborhoodsRoute
+  '/first-time-buyers': typeof FirstTimeBuyersRoute
+  '/market-reports': typeof MarketReportsRoute
+  '/moving-to-union-county': typeof MovingToUnionCountyRoute
+  '/neighborhoods': typeof NeighborhoodsRouteWithChildren
+  '/nj-property-taxes': typeof NjPropertyTaxesRoute
+  '/school-districts': typeof SchoolDistrictsRoute
   '/search': typeof SearchRoute
   '/sell': typeof SellRoute
   '/team': typeof TeamRoute
+  '/neighborhoods/cranford-nj': typeof NeighborhoodsCranfordNjRoute
+  '/neighborhoods/kenilworth-nj': typeof NeighborhoodsKenilworthNjRoute
+  '/neighborhoods/summit-nj': typeof NeighborhoodsSummitNjRoute
+  '/neighborhoods/westfield-nj': typeof NeighborhoodsWestfieldNjRoute
+  '/neighborhoods/': typeof NeighborhoodsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/buy': typeof BuyRoute
   '/contact': typeof ContactRoute
-  '/neighborhoods': typeof NeighborhoodsRoute
+  '/first-time-buyers': typeof FirstTimeBuyersRoute
+  '/market-reports': typeof MarketReportsRoute
+  '/moving-to-union-county': typeof MovingToUnionCountyRoute
+  '/nj-property-taxes': typeof NjPropertyTaxesRoute
+  '/school-districts': typeof SchoolDistrictsRoute
   '/search': typeof SearchRoute
   '/sell': typeof SellRoute
   '/team': typeof TeamRoute
+  '/neighborhoods/cranford-nj': typeof NeighborhoodsCranfordNjRoute
+  '/neighborhoods/kenilworth-nj': typeof NeighborhoodsKenilworthNjRoute
+  '/neighborhoods/summit-nj': typeof NeighborhoodsSummitNjRoute
+  '/neighborhoods/westfield-nj': typeof NeighborhoodsWestfieldNjRoute
+  '/neighborhoods': typeof NeighborhoodsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,10 +166,20 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/buy': typeof BuyRoute
   '/contact': typeof ContactRoute
-  '/neighborhoods': typeof NeighborhoodsRoute
+  '/first-time-buyers': typeof FirstTimeBuyersRoute
+  '/market-reports': typeof MarketReportsRoute
+  '/moving-to-union-county': typeof MovingToUnionCountyRoute
+  '/neighborhoods': typeof NeighborhoodsRouteWithChildren
+  '/nj-property-taxes': typeof NjPropertyTaxesRoute
+  '/school-districts': typeof SchoolDistrictsRoute
   '/search': typeof SearchRoute
   '/sell': typeof SellRoute
   '/team': typeof TeamRoute
+  '/neighborhoods/cranford-nj': typeof NeighborhoodsCranfordNjRoute
+  '/neighborhoods/kenilworth-nj': typeof NeighborhoodsKenilworthNjRoute
+  '/neighborhoods/summit-nj': typeof NeighborhoodsSummitNjRoute
+  '/neighborhoods/westfield-nj': typeof NeighborhoodsWestfieldNjRoute
+  '/neighborhoods/': typeof NeighborhoodsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -97,30 +188,59 @@ export interface FileRouteTypes {
     | '/about'
     | '/buy'
     | '/contact'
+    | '/first-time-buyers'
+    | '/market-reports'
+    | '/moving-to-union-county'
     | '/neighborhoods'
+    | '/nj-property-taxes'
+    | '/school-districts'
     | '/search'
     | '/sell'
     | '/team'
+    | '/neighborhoods/cranford-nj'
+    | '/neighborhoods/kenilworth-nj'
+    | '/neighborhoods/summit-nj'
+    | '/neighborhoods/westfield-nj'
+    | '/neighborhoods/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/buy'
     | '/contact'
-    | '/neighborhoods'
+    | '/first-time-buyers'
+    | '/market-reports'
+    | '/moving-to-union-county'
+    | '/nj-property-taxes'
+    | '/school-districts'
     | '/search'
     | '/sell'
     | '/team'
+    | '/neighborhoods/cranford-nj'
+    | '/neighborhoods/kenilworth-nj'
+    | '/neighborhoods/summit-nj'
+    | '/neighborhoods/westfield-nj'
+    | '/neighborhoods'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/buy'
     | '/contact'
+    | '/first-time-buyers'
+    | '/market-reports'
+    | '/moving-to-union-county'
     | '/neighborhoods'
+    | '/nj-property-taxes'
+    | '/school-districts'
     | '/search'
     | '/sell'
     | '/team'
+    | '/neighborhoods/cranford-nj'
+    | '/neighborhoods/kenilworth-nj'
+    | '/neighborhoods/summit-nj'
+    | '/neighborhoods/westfield-nj'
+    | '/neighborhoods/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,7 +248,12 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BuyRoute: typeof BuyRoute
   ContactRoute: typeof ContactRoute
-  NeighborhoodsRoute: typeof NeighborhoodsRoute
+  FirstTimeBuyersRoute: typeof FirstTimeBuyersRoute
+  MarketReportsRoute: typeof MarketReportsRoute
+  MovingToUnionCountyRoute: typeof MovingToUnionCountyRoute
+  NeighborhoodsRoute: typeof NeighborhoodsRouteWithChildren
+  NjPropertyTaxesRoute: typeof NjPropertyTaxesRoute
+  SchoolDistrictsRoute: typeof SchoolDistrictsRoute
   SearchRoute: typeof SearchRoute
   SellRoute: typeof SellRoute
   TeamRoute: typeof TeamRoute
@@ -157,11 +282,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/school-districts': {
+      id: '/school-districts'
+      path: '/school-districts'
+      fullPath: '/school-districts'
+      preLoaderRoute: typeof SchoolDistrictsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nj-property-taxes': {
+      id: '/nj-property-taxes'
+      path: '/nj-property-taxes'
+      fullPath: '/nj-property-taxes'
+      preLoaderRoute: typeof NjPropertyTaxesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/neighborhoods': {
       id: '/neighborhoods'
       path: '/neighborhoods'
       fullPath: '/neighborhoods'
       preLoaderRoute: typeof NeighborhoodsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/moving-to-union-county': {
+      id: '/moving-to-union-county'
+      path: '/moving-to-union-county'
+      fullPath: '/moving-to-union-county'
+      preLoaderRoute: typeof MovingToUnionCountyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market-reports': {
+      id: '/market-reports'
+      path: '/market-reports'
+      fullPath: '/market-reports'
+      preLoaderRoute: typeof MarketReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/first-time-buyers': {
+      id: '/first-time-buyers'
+      path: '/first-time-buyers'
+      fullPath: '/first-time-buyers'
+      preLoaderRoute: typeof FirstTimeBuyersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -192,15 +352,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/neighborhoods/': {
+      id: '/neighborhoods/'
+      path: '/'
+      fullPath: '/neighborhoods/'
+      preLoaderRoute: typeof NeighborhoodsIndexRouteImport
+      parentRoute: typeof NeighborhoodsRoute
+    }
+    '/neighborhoods/westfield-nj': {
+      id: '/neighborhoods/westfield-nj'
+      path: '/westfield-nj'
+      fullPath: '/neighborhoods/westfield-nj'
+      preLoaderRoute: typeof NeighborhoodsWestfieldNjRouteImport
+      parentRoute: typeof NeighborhoodsRoute
+    }
+    '/neighborhoods/summit-nj': {
+      id: '/neighborhoods/summit-nj'
+      path: '/summit-nj'
+      fullPath: '/neighborhoods/summit-nj'
+      preLoaderRoute: typeof NeighborhoodsSummitNjRouteImport
+      parentRoute: typeof NeighborhoodsRoute
+    }
+    '/neighborhoods/kenilworth-nj': {
+      id: '/neighborhoods/kenilworth-nj'
+      path: '/kenilworth-nj'
+      fullPath: '/neighborhoods/kenilworth-nj'
+      preLoaderRoute: typeof NeighborhoodsKenilworthNjRouteImport
+      parentRoute: typeof NeighborhoodsRoute
+    }
+    '/neighborhoods/cranford-nj': {
+      id: '/neighborhoods/cranford-nj'
+      path: '/cranford-nj'
+      fullPath: '/neighborhoods/cranford-nj'
+      preLoaderRoute: typeof NeighborhoodsCranfordNjRouteImport
+      parentRoute: typeof NeighborhoodsRoute
+    }
   }
 }
+
+interface NeighborhoodsRouteChildren {
+  NeighborhoodsCranfordNjRoute: typeof NeighborhoodsCranfordNjRoute
+  NeighborhoodsKenilworthNjRoute: typeof NeighborhoodsKenilworthNjRoute
+  NeighborhoodsSummitNjRoute: typeof NeighborhoodsSummitNjRoute
+  NeighborhoodsWestfieldNjRoute: typeof NeighborhoodsWestfieldNjRoute
+  NeighborhoodsIndexRoute: typeof NeighborhoodsIndexRoute
+}
+
+const NeighborhoodsRouteChildren: NeighborhoodsRouteChildren = {
+  NeighborhoodsCranfordNjRoute: NeighborhoodsCranfordNjRoute,
+  NeighborhoodsKenilworthNjRoute: NeighborhoodsKenilworthNjRoute,
+  NeighborhoodsSummitNjRoute: NeighborhoodsSummitNjRoute,
+  NeighborhoodsWestfieldNjRoute: NeighborhoodsWestfieldNjRoute,
+  NeighborhoodsIndexRoute: NeighborhoodsIndexRoute,
+}
+
+const NeighborhoodsRouteWithChildren = NeighborhoodsRoute._addFileChildren(
+  NeighborhoodsRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BuyRoute: BuyRoute,
   ContactRoute: ContactRoute,
-  NeighborhoodsRoute: NeighborhoodsRoute,
+  FirstTimeBuyersRoute: FirstTimeBuyersRoute,
+  MarketReportsRoute: MarketReportsRoute,
+  MovingToUnionCountyRoute: MovingToUnionCountyRoute,
+  NeighborhoodsRoute: NeighborhoodsRouteWithChildren,
+  NjPropertyTaxesRoute: NjPropertyTaxesRoute,
+  SchoolDistrictsRoute: SchoolDistrictsRoute,
   SearchRoute: SearchRoute,
   SellRoute: SellRoute,
   TeamRoute: TeamRoute,

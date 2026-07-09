@@ -9,13 +9,14 @@ import { Phone, Mail, MapPin } from "lucide-react";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Michelle David Realty Group | Union County NJ" },
-      { name: "description", content: "Reach the Michelle David Realty Group team for buying, selling, or a private home valuation in Union County, NJ." },
-      { property: "og:title", content: "Contact Michelle David Realty Group" },
-      { property: "og:description", content: "Get in touch with our Union County, NJ real estate team." },
+      { title: "Contact Us | (908) 208-3775 | Michelle David Realty Group | Kenilworth, NJ" },
+      { name: "description", content: "Contact Michelle David Realty Group in Kenilworth, NJ. Call (908) 208-3775, email us, or request a free home valuation. Serving Westfield, Summit, Cranford, and all of Union County, NJ." },
+      { property: "og:title", content: "Contact Michelle David Realty Group | (908) 208-3775" },
+      { property: "og:description", content: "Reach our Union County, NJ real estate team. Call (908) 208-3775 or visit us at 632 Boulevard, Kenilworth, NJ 07033." },
+      { property: "og:url", content: "https://michelledavidrealtygroup.com/contact" },
       { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/contact" }],
   }),
   component: ContactPage,
 });
@@ -76,9 +77,9 @@ function ContactPage() {
             </div>
             <div>
               <p className="eyebrow">Phone</p>
-              <a href="tel:+19082766299" className="mt-4 flex items-center gap-3 text-foreground hover:text-gold transition-colors">
+              <a href="tel:+19082083775" className="mt-4 flex items-center gap-3 text-foreground hover:text-gold transition-colors">
                 <Phone className="h-5 w-5 text-gold" />
-                <span className="text-sm">(908) 276-6299</span>
+                <span className="text-sm">(908) 208-3775</span>
               </a>
             </div>
             <div>

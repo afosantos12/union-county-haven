@@ -9,13 +9,14 @@ import { Shield, Users, MapPin, Award } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Michelle David Realty Group | Union County NJ" },
-      { name: "description", content: "A boutique Union County, NJ real estate firm built on local expertise, editorial-grade marketing, and a calm, white-glove client experience." },
-      { property: "og:title", content: "About Michelle David Realty Group" },
-      { property: "og:description", content: "Boutique real estate done right — in the towns we've called home for years." },
+      { title: "About Michelle David Realty Group | Boutique Real Estate in Kenilworth, NJ" },
+      { name: "description", content: "A boutique Union County, NJ real estate firm led by Broker-Owner Michelle David. Serving Westfield, Summit, Cranford, Kenilworth and all of NJ with local expertise and white-glove service since 2010." },
+      { property: "og:title", content: "About Michelle David Realty Group | Kenilworth, NJ" },
+      { property: "og:description", content: "Boutique real estate firm led by Broker-Owner Michelle David — serving Union County, NJ with local expertise and white-glove service." },
+      { property: "og:url", content: "https://michelledavidrealtygroup.com/about" },
       { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/about" }],
   }),
   component: AboutPage,
 });

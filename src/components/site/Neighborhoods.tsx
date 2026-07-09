@@ -6,10 +6,10 @@ import { FadeUp } from "@/components/site/FadeUp";
 import { ImageReveal } from "@/components/site/ImageReveal";
 
 const hoods = [
-  { name: "Westfield", img: westfield, search: "/search?q=Westfield+NJ", note: "Downtown charm, top-rated schools, and a thriving community just 35 minutes from NYC." },
-  { name: "Summit", img: summit, search: "/search?q=Summit+NJ", note: "One of NJ's most sought-after addresses — walkable, affluent, and consistently strong market." },
-  { name: "Cranford", img: cranford, search: "/search?q=Cranford+NJ", note: "A riverside gem with strong neighborhood character and excellent value across all price points." },
-  { name: "Kenilworth", img: kenilworth, search: "/search?q=Kenilworth+NJ", note: "A tight-knit community with easy highway access and outstanding opportunity for buyers." },
+  { name: "Westfield", img: westfield, search: "/neighborhoods/westfield-nj", note: "Downtown charm, top-rated schools, and a thriving community just 35 minutes from NYC." },
+  { name: "Summit", img: summit, search: "/neighborhoods/summit-nj", note: "One of NJ's most sought-after addresses — walkable, affluent, and consistently strong market." },
+  { name: "Cranford", img: cranford, search: "/neighborhoods/cranford-nj", note: "A riverside gem with strong neighborhood character and excellent value across all price points." },
+  { name: "Kenilworth", img: kenilworth, search: "/neighborhoods/kenilworth-nj", note: "A tight-knit community with easy highway access and outstanding opportunity for buyers." },
 ];
 
 const statewide = [
@@ -57,7 +57,7 @@ export function Neighborhoods() {
                       {h.note}
                     </p>
                     <p className="mt-2 text-xs uppercase tracking-widest text-white/60">
-                      View Listings →
+                      Explore Neighborhood →
                     </p>
                   </div>
                 </a>

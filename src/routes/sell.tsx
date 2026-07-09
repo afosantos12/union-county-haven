@@ -3,19 +3,60 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { Valuation } from "@/components/site/Valuation";
 import { FadeUp } from "@/components/site/FadeUp";
+import { JsonLd } from "@/components/site/JsonLd";
 import heroSell from "@/assets/hero-sell.jpg";
 import { TrendingUp, Camera, Megaphone, HandshakeIcon } from "lucide-react";
+
+const sellFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I sell my home in Union County, NJ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with a free home valuation to understand your property's market value. Michelle David Realty Group handles everything — professional photography, strategic pricing, targeted marketing, and skilled negotiation. Call (908) 208-3775 to get started.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best time to sell a home in New Jersey?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spring (March–May) is traditionally the strongest season for home sales in New Jersey, but Union County's competitive market sees strong activity year-round. Michelle David Realty Group can advise on the optimal timing for your specific home.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to sell a home in NJ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typical costs when selling a home in New Jersey include real estate commissions (typically 5–6% of sale price), attorney fees, transfer taxes, and any agreed-upon repairs or concessions. Contact Michelle David Realty Group for a personalized net-proceeds estimate.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to sell a home in Westfield or Summit, NJ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Well-priced homes in Westfield, Summit, Cranford, and Kenilworth often receive multiple offers within days. On average, homes sell in 2–4 weeks in a competitive Union County market. Pricing strategy and presentation are the biggest factors.",
+      },
+    },
+  ],
+};
 
 export const Route = createFileRoute("/sell")({
   head: () => ({
     meta: [
-      { title: "Sell Your Home in Union County, NJ | Michelle David Realty Group" },
-      { name: "description", content: "List your Union County home with a boutique team known for editorial marketing, sharp pricing strategy, and multiple-offer outcomes." },
-      { property: "og:title", content: "Sell Your Home in Union County, NJ" },
-      { property: "og:description", content: "Editorial marketing, surgical pricing, and a sales experience worthy of your home." },
+      { title: "Sell Your Home in Union County NJ | Get Top Dollar | Michelle David Realty Group" },
+      { name: "description", content: "Sell your Westfield, Summit, Cranford or Kenilworth NJ home with Michelle David Realty Group. Expert pricing, professional photography, targeted marketing, and proven results. Call (908) 208-3775." },
+      { property: "og:title", content: "Sell Your Home in Union County, NJ | Michelle David Realty Group" },
+      { property: "og:description", content: "Expert pricing, editorial marketing, and proven results for Union County, NJ home sellers in Westfield, Summit, Cranford and Kenilworth." },
+      { property: "og:url", content: "https://michelledavidrealtygroup.com/sell" },
       { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "/sell" }],
+    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/sell" }],
   }),
   component: SellPage,
 });
@@ -29,6 +70,7 @@ function SellPage() {
   ];
   return (
     <SiteLayout>
+      <JsonLd data={sellFaqSchema} />
       <PageHero
         eyebrow="For Sellers"
         title={<>Sell for more, <span className="italic text-gold">with grace</span></>}
@@ -83,10 +125,10 @@ function SellPage() {
               Book a Consultation
             </Link>
             <a
-              href="tel:+19082766299"
+              href="tel:+19082083775"
               className="rounded-sm border border-white/40 px-8 py-3.5 text-xs font-semibold uppercase tracking-widest text-white transition-all hover:border-gold hover:text-gold"
             >
-              Call (908) 276-6299
+              Call (908) 208-3775
             </a>
           </FadeUp>
         </div>

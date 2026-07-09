@@ -3,19 +3,60 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { Valuation } from "@/components/site/Valuation";
 import { FadeUp } from "@/components/site/FadeUp";
+import { JsonLd } from "@/components/site/JsonLd";
 import heroBuy from "@/assets/hero-buy.jpg";
 import { Search, MapPin, Compass, ArrowRight } from "lucide-react";
+
+const buyFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I buy a home in Union County, NJ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start by getting pre-approved for a mortgage, then connect with a local buyer's agent. Michelle David Realty Group guides Union County buyers through every step — from search to closing. Call (908) 208-3775 to get started.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "What is the average home price in Westfield, NJ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Home prices in Westfield, NJ typically range from $500,000 to over $1.5 million depending on size, location, and condition. Contact Michelle David Realty Group for a current market analysis.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "What are the best neighborhoods to buy in Union County, NJ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Union County's most sought-after towns include Westfield (top-rated schools, walkable downtown), Summit (luxury homes, NYC commute), Cranford (charming, family-friendly), and Kenilworth (excellent value, strong community). Our team knows every neighborhood intimately.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a buyer's agent to purchase a home in NJ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "While not legally required, working with a buyer's agent in New Jersey costs you nothing (the seller pays the commission) and gives you expert negotiation, local market knowledge, and full transaction support. Michelle David Realty Group represents buyers exclusively at no cost to them.",
+      },
+    },
+  ],
+};
 
 export const Route = createFileRoute("/buy")({
   head: () => ({
     meta: [
-      { title: "Buy a Home in Union County, NJ | Michelle David Realty Group" },
-      { name: "description", content: "Search luxury and family homes for sale in Westfield, Summit, Cranford, Kenilworth and across Union County, NJ with a boutique team that knows every block." },
-      { property: "og:title", content: "Buy a Home in Union County, NJ" },
-      { property: "og:description", content: "Curated listings and white-glove buyer representation across Union County." },
+      { title: "Homes for Sale in Westfield, Summit, Cranford & Kenilworth NJ | MDRG" },
+      { name: "description", content: "Find your home in Union County, NJ. Michelle David Realty Group represents buyers in Westfield, Summit, Cranford, Kenilworth and beyond. Full MLS access, expert negotiation, zero pressure. Call (908) 208-3775." },
+      { property: "og:title", content: "Homes for Sale in Union County, NJ | Michelle David Realty Group" },
+      { property: "og:description", content: "Full MLS access and white-glove buyer representation in Westfield, Summit, Cranford, Kenilworth and all of Union County, NJ." },
+      { property: "og:url", content: "https://michelledavidrealtygroup.com/buy" },
       { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "/buy" }],
+    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/buy" }],
   }),
   component: BuyPage,
 });
@@ -23,6 +64,7 @@ export const Route = createFileRoute("/buy")({
 function BuyPage() {
   return (
     <SiteLayout>
+      <JsonLd data={buyFaqSchema} />
       <PageHero
         eyebrow="For Buyers"
         title={<>Find the home that <span className="italic text-gold">feels like yours</span></>}

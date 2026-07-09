@@ -10,6 +10,75 @@ import {
 
 import appCss from "../styles.css?url";
 
+const globalSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "@id": "https://michelledavidrealtygroup.com/#organization",
+      "name": "Michelle David Realty Group",
+      "url": "https://michelledavidrealtygroup.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://michelledavidrealtygroup.com/og-image.png",
+      },
+      "telephone": "+19082083775",
+      "email": "michelle@michelledavidgroup.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "632 Boulevard",
+        "addressLocality": "Kenilworth",
+        "addressRegion": "NJ",
+        "postalCode": "07033",
+        "addressCountry": "US",
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 40.6776,
+        "longitude": -74.2946,
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Westfield", "containedInPlace": { "@type": "State", "name": "New Jersey" } },
+        { "@type": "City", "name": "Summit", "containedInPlace": { "@type": "State", "name": "New Jersey" } },
+        { "@type": "City", "name": "Cranford", "containedInPlace": { "@type": "State", "name": "New Jersey" } },
+        { "@type": "City", "name": "Kenilworth", "containedInPlace": { "@type": "State", "name": "New Jersey" } },
+        { "@type": "AdministrativeArea", "name": "Union County", "containedInPlace": { "@type": "State", "name": "New Jersey" } },
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "bestRating": "5",
+        "worstRating": "1",
+        "reviewCount": "4",
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Adem Kajosaj" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+          "reviewBody": "Michelle and her team were exceptional. Their knowledge of Union County neighborhoods is unmatched.",
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Alfredo Salazar Jr" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+          "reviewBody": "Outstanding service from start to finish. Highly recommend Michelle David Realty Group.",
+        },
+      ],
+      "priceRange": "$$$",
+      "openingHours": "Mo-Su 09:00-19:00",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://michelledavidrealtygroup.com/#website",
+      "url": "https://michelledavidrealtygroup.com",
+      "name": "Michelle David Realty Group",
+      "description": "Boutique real estate brokerage serving Union County, New Jersey — Westfield, Summit, Cranford, Kenilworth and beyond.",
+      "publisher": { "@id": "https://michelledavidrealtygroup.com/#organization" },
+    },
+  ],
+};
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -72,8 +141,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Michelle David Realty Group" },
-      { name: "description", content: "Boutique luxury real estate in Union County, New Jersey." },
+      { title: "Michelle David Realty Group | Union County NJ Real Estate" },
+      { name: "description", content: "Boutique real estate brokerage in Kenilworth, NJ serving Westfield, Summit, Cranford, Kenilworth and all of Union County. Call (908) 208-3775." },
       { name: "author", content: "Michelle David Realty Group" },
       { property: "og:title", content: "Michelle David Realty Group" },
       { property: "og:description", content: "Boutique luxury real estate in Union County, New Jersey." },
@@ -101,6 +170,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalSchema) }}
+        />
       </head>
       <body>
         {/* Hidden forms for Netlify's build-time form detection */}

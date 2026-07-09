@@ -8,13 +8,14 @@ import heroListings from "@/assets/hero-journal.jpg";
 export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
-      { title: "Search MLS Listings | Michelle David Realty Group" },
-      { name: "description", content: "Search every active listing across GSMLS, Jersey MLS, and Ocean/Monmouth MLS with Michelle David Realty Group." },
-      { property: "og:title", content: "Search MLS Listings | Michelle David Realty Group" },
-      { property: "og:description", content: "Browse homes for sale across all New Jersey MLS feeds." },
+      { title: "Search Homes for Sale in Union County NJ | Live MLS Listings | MDRG" },
+      { name: "description", content: "Browse real-time MLS listings in Westfield, Summit, Cranford, Kenilworth and all of Union County, NJ. Updated daily from GSMLS, Jersey MLS, and Ocean/Monmouth MLS. Call (908) 208-3775." },
+      { property: "og:title", content: "Search Homes for Sale in Union County NJ | Live MLS Listings" },
+      { property: "og:description", content: "Real-time MLS listings for Westfield, Summit, Cranford, Kenilworth and all of Union County, NJ — updated daily." },
+      { property: "og:url", content: "https://michelledavidrealtygroup.com/search" },
       { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "/search" }],
+    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/search" }],
   }),
   component: SearchPage,
 });

@@ -272,7 +272,7 @@ export function ListingModal({ listing, onClose }: Props) {
 
                   {submitError && (
                     <p className="text-sm text-destructive">
-                      Something went wrong — please call us directly at (908) 276-6299.
+                      Something went wrong — please call us directly at (908) 208-3775.
                     </p>
                   )}
 
@@ -287,11 +287,11 @@ export function ListingModal({ listing, onClose }: Props) {
 
               <div className="mt-6 border-t border-border pt-6 space-y-3">
                 <a
-                  href="tel:+19082766299"
+                  href="tel:+19082083775"
                   className="flex items-center gap-2.5 text-sm text-foreground transition-colors hover:text-gold"
                 >
                   <Phone className="h-4 w-4 text-gold" />
-                  (908) 276-6299
+                  (908) 208-3775
                 </a>
                 <a
                   href="mailto:michelle@michelledavidgroup.com"
