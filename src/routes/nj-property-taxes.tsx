@@ -9,10 +9,10 @@ export const Route = createFileRoute("/nj-property-taxes")({
       { name: "description", content: "Complete guide to New Jersey property taxes. Union County tax rates by town, how NJ property taxes work, how to appeal, and what to budget. Call (908) 208-3775." },
       { property: "og:title", content: "NJ Property Tax Guide | Union County Rates | Michelle David Realty Group" },
       { property: "og:description", content: "New Jersey property taxes explained. Average rates in Westfield, Summit, Cranford & Kenilworth, how assessments work, and how to lower your tax bill." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/nj-property-taxes" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/nj-property-taxes" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/nj-property-taxes" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/nj-property-taxes" }],
   }),
   component: PropertyTaxPage,
 });

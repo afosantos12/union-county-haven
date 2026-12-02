@@ -15,12 +15,12 @@ const globalSchema = {
   "@graph": [
     {
       "@type": "RealEstateAgent",
-      "@id": "https://michelledavidrealtygroup.com/#organization",
+      "@id": "https://www.michelledavidrealtygroup.com/#organization",
       "name": "Michelle David Realty Group",
-      "url": "https://michelledavidrealtygroup.com",
+      "url": "https://www.michelledavidrealtygroup.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://michelledavidrealtygroup.com/og-image.png",
+        "url": "https://www.michelledavidrealtygroup.com/og-image.png",
       },
       "telephone": "+19082083775",
       "email": "michelle@michelledavidgroup.com",
@@ -70,11 +70,11 @@ const globalSchema = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://michelledavidrealtygroup.com/#website",
-      "url": "https://michelledavidrealtygroup.com",
+      "@id": "https://www.michelledavidrealtygroup.com/#website",
+      "url": "https://www.michelledavidrealtygroup.com",
       "name": "Michelle David Realty Group",
       "description": "Boutique real estate brokerage serving Union County, New Jersey — Westfield, Summit, Cranford, Kenilworth and beyond.",
-      "publisher": { "@id": "https://michelledavidrealtygroup.com/#organization" },
+      "publisher": { "@id": "https://www.michelledavidrealtygroup.com/#organization" },
     },
   ],
 };
@@ -147,10 +147,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Michelle David Realty Group" },
       { property: "og:description", content: "Boutique luxury real estate in Union County, New Jersey." },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Michelle David Realty Group" },
-      { name: "twitter:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { name: "twitter:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
     links: [
       {

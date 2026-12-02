@@ -12,10 +12,10 @@ export const Route = createFileRoute("/search")({
       { name: "description", content: "Browse real-time MLS listings in Westfield, Summit, Cranford, Kenilworth and all of Union County, NJ. Updated daily from GSMLS, Jersey MLS, and Ocean/Monmouth MLS. Call (908) 208-3775." },
       { property: "og:title", content: "Search Homes for Sale in Union County NJ | Live MLS Listings" },
       { property: "og:description", content: "Real-time MLS listings for Westfield, Summit, Cranford, Kenilworth and all of Union County, NJ — updated daily." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/search" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/search" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/search" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/search" }],
   }),
   component: SearchPage,
 });

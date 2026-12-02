@@ -11,7 +11,7 @@ const schema = {
   "@graph": [
     {
       "@type": "Place",
-      "@id": "https://michelledavidrealtygroup.com/neighborhoods/kenilworth-nj#place",
+      "@id": "https://www.michelledavidrealtygroup.com/neighborhoods/kenilworth-nj#place",
       "name": "Kenilworth, New Jersey",
       "description": "Kenilworth, NJ is a tight-knit Union County borough offering excellent value, strong community spirit, convenient highway access, and a proud small-town character.",
       "geo": { "@type": "GeoCoordinates", "latitude": 40.6776, "longitude": -74.2946 },
@@ -110,10 +110,10 @@ export const Route = createFileRoute("/neighborhoods/kenilworth-nj")({
       { name: "description", content: "Explore homes for sale in Kenilworth, NJ with Michelle David Realty Group — headquartered right here. Best value in Union County. Median home price ~$490K. Call (908) 208-3775." },
       { property: "og:title", content: "Kenilworth NJ Real Estate | Homes for Sale in Kenilworth, NJ" },
       { property: "og:description", content: "Your guide to real estate in Kenilworth, NJ — outstanding value, tight-knit community, and the home base of Michelle David Realty Group." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/neighborhoods/kenilworth-nj" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/neighborhoods/kenilworth-nj" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/neighborhoods/kenilworth-nj" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/neighborhoods/kenilworth-nj" }],
   }),
   component: KenilworthPage,
 });

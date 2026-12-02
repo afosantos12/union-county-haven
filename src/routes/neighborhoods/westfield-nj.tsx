@@ -11,7 +11,7 @@ const schema = {
   "@graph": [
     {
       "@type": "Place",
-      "@id": "https://michelledavidrealtygroup.com/neighborhoods/westfield-nj#place",
+      "@id": "https://www.michelledavidrealtygroup.com/neighborhoods/westfield-nj#place",
       "name": "Westfield, New Jersey",
       "description": "Westfield, NJ is one of Union County's most prestigious towns, known for its award-winning schools, walkable downtown, Victorian architecture, and easy NYC commute.",
       "geo": { "@type": "GeoCoordinates", "latitude": 40.6551, "longitude": -74.3471 },
@@ -110,10 +110,10 @@ export const Route = createFileRoute("/neighborhoods/westfield-nj")({
       { name: "description", content: "Explore homes for sale in Westfield, NJ with Michelle David Realty Group. Top-rated schools, walkable downtown, 55-min NYC commute. Median home price ~$875K. Call (908) 208-3775." },
       { property: "og:title", content: "Westfield NJ Real Estate | Homes for Sale in Westfield, NJ" },
       { property: "og:description", content: "Your guide to buying and selling real estate in Westfield, NJ — top schools, walkable downtown, and easy NYC access." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/neighborhoods/westfield-nj" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/neighborhoods/westfield-nj" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/neighborhoods/westfield-nj" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/neighborhoods/westfield-nj" }],
   }),
   component: WestfieldPage,
 });

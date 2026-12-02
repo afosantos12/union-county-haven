@@ -13,10 +13,10 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Contact Michelle David Realty Group in Kenilworth, NJ. Call (908) 208-3775, email us, or request a free home valuation. Serving Westfield, Summit, Cranford, and all of Union County, NJ." },
       { property: "og:title", content: "Contact Michelle David Realty Group | (908) 208-3775" },
       { property: "og:description", content: "Reach our Union County, NJ real estate team. Call (908) 208-3775 or visit us at 632 Boulevard, Kenilworth, NJ 07033." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/contact" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/contact" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/contact" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/contact" }],
   }),
   component: ContactPage,
 });

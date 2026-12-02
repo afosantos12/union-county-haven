@@ -11,10 +11,10 @@ export const Route = createFileRoute("/neighborhoods/")({
       { name: "description", content: "Hyper-local neighborhood guides for Union County, NJ. Schools, home prices, commute times, and lifestyle insights for Westfield, Summit, Cranford, Kenilworth, and more. Michelle David Realty Group." },
       { property: "og:title", content: "Westfield, Summit, Cranford & Kenilworth NJ Neighborhood Guides" },
       { property: "og:description", content: "Hyper-local intelligence on Westfield, Summit, Cranford, and Kenilworth — schools, market trends, and lifestyle guides for Union County, NJ." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/neighborhoods" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/neighborhoods" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/neighborhoods" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/neighborhoods" }],
   }),
   component: NeighborhoodsPage,
 });
