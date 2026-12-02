@@ -51,13 +51,13 @@ const homeFaqSchema = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Homes for Sale in Union County, NJ | Michelle David Realty Group" },
+      { title: "Union County NJ Realtor in Kenilworth | Michelle David Realty" },
       {
         name: "description",
         content:
           "Michelle David Realty Group — boutique real estate in Westfield, Summit, Cranford & Kenilworth, NJ. Search homes for sale, get a free home valuation, or call (908) 208-3775.",
       },
-      { property: "og:title", content: "Homes for Sale in Union County, NJ | Michelle David Realty Group" },
+      { property: "og:title", content: "Union County NJ Realtor in Kenilworth | Michelle David Realty" },
       {
         property: "og:description",
         content:
@@ -67,7 +67,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://www.michelledavidrealtygroup.com/" },
       { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Homes for Sale in Union County, NJ | Michelle David Realty Group" },
+      { name: "twitter:title", content: "Union County NJ Realtor in Kenilworth | Michelle David Realty" },
       { name: "twitter:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/" }],

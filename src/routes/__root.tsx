@@ -8,6 +8,8 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
+import { MobileContactBar } from "@/components/site/MobileContactBar";
+
 import appCss from "../styles.css?url";
 
 const globalSchema = {
@@ -44,26 +46,10 @@ const globalSchema = {
         { "@type": "City", "name": "Kenilworth", "containedInPlace": { "@type": "State", "name": "New Jersey" } },
         { "@type": "AdministrativeArea", "name": "Union County", "containedInPlace": { "@type": "State", "name": "New Jersey" } },
       ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1",
-        "reviewCount": "4",
-      },
-      "review": [
-        {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Adem Kajosaj" },
-          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-          "reviewBody": "Michelle and her team were exceptional. Their knowledge of Union County neighborhoods is unmatched.",
-        },
-        {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Alfredo Salazar Jr" },
-          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-          "reviewBody": "Outstanding service from start to finish. Highly recommend Michelle David Realty Group.",
-        },
+      "sameAs": [
+        "https://www.facebook.com/michelledavidrealtygroup",
+        "https://www.instagram.com/michelle__david/",
+        "https://www.linkedin.com/in/michelle-david-aa9110b/",
       ],
       "priceRange": "$$$",
       "openingHours": "Mo-Su 09:00-19:00",
@@ -167,7 +153,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-pb-[calc(4rem+env(safe-area-inset-bottom))] xl:scroll-pb-0">
       <head>
         <HeadContent />
         <script
@@ -175,7 +161,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalSchema) }}
         />
       </head>
-      <body>
+      <body className="pb-[calc(4rem+env(safe-area-inset-bottom))] xl:pb-0">
         {/* Hidden forms for Netlify's build-time form detection */}
         <form name="contact" data-netlify="true" hidden>
           <input name="name" /><input name="phone" /><input name="email" /><input name="message" />
@@ -187,6 +173,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
           <input name="address" /><input name="name" /><input name="phone" /><input name="email" />
         </form>
         {children}
+        <MobileContactBar />
         <Scripts />
       </body>
     </html>
