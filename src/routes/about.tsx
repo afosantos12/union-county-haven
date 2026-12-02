@@ -13,10 +13,10 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "A boutique Union County, NJ real estate firm led by Broker-Owner Michelle David. Serving Westfield, Summit, Cranford, Kenilworth and all of NJ with local expertise and white-glove service since 2010." },
       { property: "og:title", content: "About Michelle David Realty Group | Kenilworth, NJ" },
       { property: "og:description", content: "Boutique real estate firm led by Broker-Owner Michelle David — serving Union County, NJ with local expertise and white-glove service." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/about" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/about" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/about" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/about" }],
   }),
   component: AboutPage,
 });

@@ -9,10 +9,10 @@ export const Route = createFileRoute("/market-reports")({
       { name: "description", content: "Union County NJ real estate market update 2024. Current home prices, days on market, inventory levels, and buyer/seller trends in Westfield, Summit, Cranford & Kenilworth. Call (908) 208-3775." },
       { property: "og:title", content: "Union County NJ Real Estate Market Report 2024 | MDRG" },
       { property: "og:description", content: "Current real estate market conditions in Union County NJ. Home prices, inventory, days on market, and 2024 trends for Westfield, Summit, Cranford & Kenilworth." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/market-reports" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/market-reports" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/market-reports" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/market-reports" }],
   }),
   component: MarketReportsPage,
 });
@@ -25,12 +25,12 @@ const articleSchema = {
   author: {
     "@type": "Person",
     name: "Michelle David",
-    url: "https://michelledavidrealtygroup.com/team",
+    url: "https://www.michelledavidrealtygroup.com/team",
   },
   publisher: {
     "@type": "Organization",
     name: "Michelle David Realty Group",
-    url: "https://michelledavidrealtygroup.com",
+    url: "https://www.michelledavidrealtygroup.com",
   },
   datePublished: "2024-01-01",
   dateModified: "2024-12-01",

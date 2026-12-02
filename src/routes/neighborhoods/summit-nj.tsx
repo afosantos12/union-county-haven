@@ -11,7 +11,7 @@ const schema = {
   "@graph": [
     {
       "@type": "Place",
-      "@id": "https://michelledavidrealtygroup.com/neighborhoods/summit-nj#place",
+      "@id": "https://www.michelledavidrealtygroup.com/neighborhoods/summit-nj#place",
       "name": "Summit, New Jersey",
       "description": "Summit, NJ is one of Union County's most prestigious and affluent towns, renowned for luxury homes, top-rated schools, and Midtown Direct NYC train service.",
       "geo": { "@type": "GeoCoordinates", "latitude": 40.7157, "longitude": -74.3571 },
@@ -110,10 +110,10 @@ export const Route = createFileRoute("/neighborhoods/summit-nj")({
       { name: "description", content: "Explore homes for sale in Summit, NJ with Michelle David Realty Group. Perfect 10/10 schools, Midtown Direct NYC train, luxury homes from $700K–$3M+. Call (908) 208-3775." },
       { property: "og:title", content: "Summit NJ Real Estate | Homes for Sale in Summit, NJ" },
       { property: "og:description", content: "Your guide to luxury real estate in Summit, NJ — top schools, Midtown Direct NYC access, and stunning homes." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/neighborhoods/summit-nj" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/neighborhoods/summit-nj" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/neighborhoods/summit-nj" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/neighborhoods/summit-nj" }],
   }),
   component: SummitPage,
 });

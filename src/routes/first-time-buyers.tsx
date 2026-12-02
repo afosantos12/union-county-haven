@@ -9,10 +9,10 @@ export const Route = createFileRoute("/first-time-buyers")({
       { name: "description", content: "Complete first-time homebuyer guide for New Jersey. Learn NJ mortgage programs, down payment assistance, step-by-step buying process, and what to expect in Union County. Call (908) 208-3775." },
       { property: "og:title", content: "First-Time Homebuyer Guide NJ | Michelle David Realty Group" },
       { property: "og:description", content: "Step-by-step guide to buying your first home in New Jersey — NJ mortgage programs, NJHMFA down payment assistance, and Union County home buying tips." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/first-time-buyers" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/first-time-buyers" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/first-time-buyers" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/first-time-buyers" }],
   }),
   component: FirstTimeBuyersPage,
 });

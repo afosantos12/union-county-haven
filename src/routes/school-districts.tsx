@@ -9,10 +9,10 @@ export const Route = createFileRoute("/school-districts")({
       { name: "description", content: "Comprehensive guide to Union County NJ school districts. Ratings, rankings, and honest comparison of Westfield, Summit, Cranford & Kenilworth public schools. Call (908) 208-3775." },
       { property: "og:title", content: "Best Schools in Union County NJ | School District Guide | MDRG" },
       { property: "og:description", content: "School district rankings and comparisons for Union County NJ — Westfield, Summit, Cranford, Kenilworth. Find the best schools for your family." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/school-districts" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/school-districts" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/school-districts" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/school-districts" }],
   }),
   component: SchoolDistrictsPage,
 });

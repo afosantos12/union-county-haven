@@ -10,11 +10,11 @@ import heroTeam from "@/assets/hero-team.jpg";
 const teamSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://michelledavidrealtygroup.com/team#michelle-david",
+  "@id": "https://www.michelledavidrealtygroup.com/team#michelle-david",
   "name": "Michelle David",
   "jobTitle": "Broker-Owner",
-  "worksFor": { "@id": "https://michelledavidrealtygroup.com/#organization" },
-  "url": "https://michelledavidrealtygroup.com/team",
+  "worksFor": { "@id": "https://www.michelledavidrealtygroup.com/#organization" },
+  "url": "https://www.michelledavidrealtygroup.com/team",
   "telephone": "+19082083775",
   "email": "michelle@michelledavidgroup.com",
   "address": {
@@ -25,7 +25,7 @@ const teamSchema = {
     "postalCode": "07033",
     "addressCountry": "US",
   },
-  "image": "https://michelledavidrealtygroup.com/og-image.png",
+  "image": "https://www.michelledavidrealtygroup.com/og-image.png",
   "knowsAbout": ["Real Estate", "Union County NJ", "Westfield NJ", "Summit NJ", "Cranford NJ", "Kenilworth NJ", "Home Buying", "Home Selling"],
 };
 import michellePhoto from "@/assets/team-michelle-new.png";
@@ -52,10 +52,10 @@ export const Route = createFileRoute("/team")({
         content:
           "Broker-Owner Michelle David and her team of dedicated REALTORS® serving Union County, NJ — Westfield, Summit, Cranford, Kenilworth, and beyond.",
       },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/team" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/team" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/team" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/team" }],
   }),
   component: TeamPage,
 });

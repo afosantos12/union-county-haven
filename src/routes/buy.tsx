@@ -53,10 +53,10 @@ export const Route = createFileRoute("/buy")({
       { name: "description", content: "Find your home in Union County, NJ. Michelle David Realty Group represents buyers in Westfield, Summit, Cranford, Kenilworth and beyond. Full MLS access, expert negotiation, zero pressure. Call (908) 208-3775." },
       { property: "og:title", content: "Homes for Sale in Union County, NJ | Michelle David Realty Group" },
       { property: "og:description", content: "Full MLS access and white-glove buyer representation in Westfield, Summit, Cranford, Kenilworth and all of Union County, NJ." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/buy" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/buy" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/buy" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/buy" }],
   }),
   component: BuyPage,
 });

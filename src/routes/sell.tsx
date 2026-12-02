@@ -53,10 +53,10 @@ export const Route = createFileRoute("/sell")({
       { name: "description", content: "Sell your Westfield, Summit, Cranford or Kenilworth NJ home with Michelle David Realty Group. Expert pricing, professional photography, targeted marketing, and proven results. Call (908) 208-3775." },
       { property: "og:title", content: "Sell Your Home in Union County, NJ | Michelle David Realty Group" },
       { property: "og:description", content: "Expert pricing, editorial marketing, and proven results for Union County, NJ home sellers in Westfield, Summit, Cranford and Kenilworth." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/sell" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/sell" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/sell" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/sell" }],
   }),
   component: SellPage,
 });

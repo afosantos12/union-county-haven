@@ -11,7 +11,7 @@ const schema = {
   "@graph": [
     {
       "@type": "Place",
-      "@id": "https://michelledavidrealtygroup.com/neighborhoods/cranford-nj#place",
+      "@id": "https://www.michelledavidrealtygroup.com/neighborhoods/cranford-nj#place",
       "name": "Cranford, New Jersey",
       "description": "Cranford, NJ is a charming, family-friendly township in Union County known for its walkable downtown, beautiful Victorian homes, Rahway River parks, and excellent NYC commute.",
       "geo": { "@type": "GeoCoordinates", "latitude": 40.6579, "longitude": -74.2996 },
@@ -110,10 +110,10 @@ export const Route = createFileRoute("/neighborhoods/cranford-nj")({
       { name: "description", content: "Explore homes for sale in Cranford, NJ with Michelle David Realty Group. Charming downtown, Rahway River parks, 47-min NYC commute. Median home price ~$615K. Call (908) 208-3775." },
       { property: "og:title", content: "Cranford NJ Real Estate | Homes for Sale in Cranford, NJ" },
       { property: "og:description", content: "Your guide to real estate in Cranford, NJ — family-friendly, walkable downtown, and outstanding value in Union County." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/neighborhoods/cranford-nj" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/neighborhoods/cranford-nj" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/neighborhoods/cranford-nj" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/neighborhoods/cranford-nj" }],
   }),
   component: CranfordPage,
 });

@@ -9,10 +9,10 @@ export const Route = createFileRoute("/moving-to-union-county")({
       { name: "description", content: "Complete relocation guide to Union County NJ. Compare Westfield, Summit, Cranford & Kenilworth — commute times to NYC, schools, cost of living, best neighborhoods. Call (908) 208-3775." },
       { property: "og:title", content: "Moving to Union County NJ | Relocation Guide | Michelle David Realty Group" },
       { property: "og:description", content: "Relocating to Union County, NJ? Compare the best towns by commute, schools, home prices, and lifestyle. Expert relocation guidance from Michelle David Realty Group." },
-      { property: "og:url", content: "https://michelledavidrealtygroup.com/moving-to-union-county" },
-      { property: "og:image", content: "https://michelledavidrealtygroup.com/og-image.png" },
+      { property: "og:url", content: "https://www.michelledavidrealtygroup.com/moving-to-union-county" },
+      { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://michelledavidrealtygroup.com/moving-to-union-county" }],
+    links: [{ rel: "canonical", href: "https://www.michelledavidrealtygroup.com/moving-to-union-county" }],
   }),
   component: MovingPage,
 });
