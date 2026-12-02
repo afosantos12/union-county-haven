@@ -43,12 +43,12 @@ export function Hero() {
         </p>
 
         <h1 className="reveal reveal-delay-1-5 mt-6 font-serif text-5xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl">
-          Find Your Place
-          <span className="block italic text-gold">in New Jersey</span>
+          Union County Realtor{" "}
+          <span className="block italic text-gold">in Kenilworth, NJ</span>
         </h1>
 
         <p className="reveal reveal-delay-2 mx-auto mt-3 text-sm font-medium uppercase tracking-widest text-gold/90">
-          Rooted in Union County. Serving clients across New Jersey.
+          Rooted in Kenilworth, serving all of Union County, from first homes to senior downsizing and transitions.
         </p>
 
         <p className="reveal reveal-delay-3 mx-auto mt-6 max-w-xl text-base text-white/85 sm:text-lg">

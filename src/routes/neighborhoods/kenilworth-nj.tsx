@@ -106,10 +106,12 @@ const faqs = [
 export const Route = createFileRoute("/neighborhoods/kenilworth-nj")({
   head: () => ({
     meta: [
-      { title: "Kenilworth NJ Real Estate | Homes for Sale in Kenilworth, NJ | Michelle David Realty Group" },
-      { name: "description", content: "Explore homes for sale in Kenilworth, NJ with Michelle David Realty Group — headquartered right here. Best value in Union County. Median home price ~$490K. Call (908) 208-3775." },
-      { property: "og:title", content: "Kenilworth NJ Real Estate | Homes for Sale in Kenilworth, NJ" },
-      { property: "og:description", content: "Your guide to real estate in Kenilworth, NJ — outstanding value, tight-knit community, and the home base of Michelle David Realty Group." },
+      { title: "Kenilworth NJ Realtor | Local Office at 632 Boulevard | Michelle David" },
+      { name: "description", content: "Looking for a realtor in Kenilworth, NJ? Michelle David Realty Group's office is at 632 Boulevard. We help Kenilworth buyers, sellers and downsizing seniors. Call (908) 208-3775." },
+      { property: "og:title", content: "Kenilworth NJ Realtor | Local Office at 632 Boulevard | Michelle David" },
+      { property: "og:description", content: "Looking for a realtor in Kenilworth, NJ? Michelle David Realty Group's office is at 632 Boulevard. We help Kenilworth buyers, sellers and downsizing seniors. Call (908) 208-3775." },
+      { name: "twitter:title", content: "Kenilworth NJ Realtor | Local Office at 632 Boulevard | Michelle David" },
+      { name: "twitter:description", content: "Looking for a realtor in Kenilworth, NJ? Michelle David Realty Group's office is at 632 Boulevard. We help Kenilworth buyers, sellers and downsizing seniors. Call (908) 208-3775." },
       { property: "og:url", content: "https://www.michelledavidrealtygroup.com/neighborhoods/kenilworth-nj" },
       { property: "og:image", content: "https://www.michelledavidrealtygroup.com/og-image.png" },
     ],
@@ -124,8 +126,8 @@ function KenilworthPage() {
       <JsonLd data={schema} />
       <PageHero
         eyebrow="Kenilworth, NJ · Union County"
-        title={<>Live in <span className="italic text-gold">Kenilworth, NJ</span></>}
-        subtitle="Our hometown — and one of Union County's best-kept secrets. Exceptional value, a safe tight-knit community, and unbeatable highway access make Kenilworth the smart choice for buyers who know what to look for."
+        title={<>Your <span className="italic text-gold">Kenilworth, NJ</span> Realtor, Right Here on the Boulevard</>}
+        subtitle="Looking for a realtor in Kenilworth? Our office is at 632 Boulevard, right in town. Michelle David Realty Group helps Kenilworth buyers, sellers and long-time homeowners ready to downsize, with the same local knowledge we bring to all of Union County."
         image={hoodKenilworth}
         imageAlt="Kenilworth, NJ residential neighborhood"
       />
